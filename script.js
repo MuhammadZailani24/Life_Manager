@@ -522,7 +522,7 @@ function renderListKas() {
       <li class="quick-option-btn p-4 rounded-2xl text-xs flex justify-between items-center gap-3 border-l-4 ${isMasuk ? 'border-l-emerald-400' : 'border-l-orange-400'}">
         <div class="flex items-center gap-3 min-w-0">
           <span class="w-9 h-9 shrink-0 rounded-xl ${isMasuk ? 'badge-mint' : 'badge-peach'} flex items-center justify-center text-sm">
-            <i class="fa-solid ${isMasuk ? 'fa-arrow-down-left' : 'fa-arrow-up-right'}"></i>
+            <i class="fa-solid ${isMasuk ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
           </span>
           <div class="min-w-0">
             <b class="text-sm block truncate">${r.ket}</b>
@@ -608,7 +608,7 @@ function renderListTugasDanCicilan() {
   if (l_tugas) {
     l_tugas.innerHTML = '';
     if (tugas.length === 0) {
-      l_tugas.innerHTML = '<div class="quick-option-btn p-6 rounded-2xl text-center"><p class="text-xs text-muted italic">Tidak ada tugas kuliah aktif.</p></div>';
+      l_tugas.innerHTML = '<div class="quick-option-btn p-6 rounded-2xl text-center col-span-full"><p class="text-xs text-muted italic">Tidak ada tugas kuliah aktif.</p></div>';
     } else {
       tugas.forEach((t, i) => {
         const d = new Date(t.deadline).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -640,7 +640,7 @@ function renderListTugasDanCicilan() {
   if (l_cicil) {
     l_cicil.innerHTML = '';
     if (cicilan.length === 0) {
-      l_cicil.innerHTML = '<div class="quick-option-btn p-6 rounded-2xl text-center"><p class="text-xs text-muted italic">Tidak ada tagihan aktif.</p></div>';
+      l_cicil.innerHTML = '<div class="quick-option-btn p-6 rounded-2xl text-center col-span-full"><p class="text-xs text-muted italic">Tidak ada tagihan aktif.</p></div>';
     } else {
       cicilan.forEach((c, i) => {
         const d = new Date(c.tanggalFull).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -727,16 +727,16 @@ function renderChart() {
     dataMentikdev.push(jokiLogOmset.filter(r => r.tanggal === dateStr || r.tanggal === dateStrPad).reduce((a, b) => a + (b.biaya || 0), 0));
   }
 
-  const tickColor = currentTheme === 'dark' ? '#8FB0A1' : '#567367';
-  const gridColor = currentTheme === 'dark' ? 'rgba(52, 211, 153, 0.08)' : 'rgba(16, 185, 129, 0.08)';
+  const tickColor = currentTheme === 'dark' ? '#9CA2C9' : '#686A88';
+  const gridColor = currentTheme === 'dark' ? 'rgba(169, 193, 255, 0.10)' : 'rgba(91, 130, 232, 0.10)';
 
   chartInstance = new Chart(ctx, {
     type: 'line',
     data: {
       labels,
       datasets: [
-        { label: 'Pemasukan Keuangan', data: dataKeuangan, borderColor: '#10B981', backgroundColor: 'rgba(16, 185, 129, 0.2)', borderWidth: 3, fill: true, tension: 0.4 },
-        { label: 'Omset MENTIKDEV', data: dataMentikdev, borderColor: '#F59E0B', backgroundColor: 'rgba(245, 158, 11, 0.2)', borderWidth: 3, fill: true, tension: 0.4 }
+        { label: 'Pemasukan Keuangan', data: dataKeuangan, borderColor: '#6F93F0', backgroundColor: 'rgba(111, 147, 240, 0.18)', borderWidth: 3, fill: true, tension: 0.4 },
+        { label: 'Omset MENTIKDEV', data: dataMentikdev, borderColor: '#F5A06A', backgroundColor: 'rgba(245, 160, 106, 0.2)', borderWidth: 3, fill: true, tension: 0.4 }
       ]
     },
     options: {

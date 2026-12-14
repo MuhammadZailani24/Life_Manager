@@ -9,12 +9,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Palet pastel: emerald=mint, orange=peach, violet=pink, sky=biru muda, amber=butter */
+    tailwind.config = { theme: { extend: { colors: {
+      emerald: { 50:'#effaf5',100:'#dcf5ea',200:'#cbf1df',300:'#a9e6c9',400:'#86d9b3',500:'#3fae85',600:'#27805f',700:'#1d6847' },
+      orange:  { 50:'#fff6f0',100:'#ffe9dc',200:'#ffdfcc',300:'#ffc3a0',400:'#fba577',500:'#d9622a',600:'#b84d1b',700:'#9c4416' },
+      violet:  { 50:'#fff3f8',100:'#ffe6ef',200:'#ffd6e5',300:'#fbb7d0',400:'#f59bbd',500:'#d9558a',600:'#b93f72',700:'#9f2e5c' },
+      sky:     { 50:'#f0f8ff',100:'#e0f1ff',200:'#d3ebff',300:'#a9d6f7',400:'#7cbcf0',500:'#3a95d9',600:'#2a78b5',700:'#1b5a8e' },
+      amber:   { 50:'#fffbeb',100:'#fff6d1',200:'#fff1b8',300:'#ffe58f',400:'#ffd45c',500:'#b98400',600:'#9a6d00',700:'#7c5d08' },
+      rose:    { 400:'#f08aa0',500:'#df5470',600:'#c23f5a' }
+    } } } };
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
-<body data-theme="pastel" class="min-h-screen antialiased selection:bg-emerald-400 selection:text-white">
+<body data-theme="pastel" class="min-h-screen antialiased">
 
   <!-- Ambient Animated Mesh Background -->
   <div class="ambient-bg" aria-hidden="true">
@@ -28,7 +39,7 @@
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="brand-logo w-10 h-10 rounded-2xl flex items-center justify-center text-white font-extrabold text-base shadow-lg">
-          <i class="fa-solid fa-sparkles"></i>
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
         </div>
         <div>
           <div class="flex items-center gap-2">
@@ -64,7 +75,7 @@
     <!-- Desktop Navigation Bar -->
     <nav class="hidden md:flex max-w-7xl mx-auto mt-3 pt-2.5 border-t border-theme items-center gap-2">
       <button onclick="nav('dashboard')" data-nav="dashboard" class="nav-item active px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
-        <i class="fa-solid fa-grid-2"></i> Dashboard
+        <i class="fa-solid fa-table-cells-large"></i> Dashboard
       </button>
       <button onclick="nav('keuangan')" data-nav="keuangan" class="nav-item px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
         <i class="fa-solid fa-wallet"></i> Keuangan
@@ -72,8 +83,11 @@
       <button onclick="nav('joki')" data-nav="joki" class="nav-item px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
         <i class="fa-solid fa-laptop-code"></i> MENTIKDEV
       </button>
-      <button onclick="nav('akademik')" data-nav="akademik" class="nav-item px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
-        <i class="fa-solid fa-graduation-cap"></i> Tugas &amp; Tagihan
+      <button onclick="nav('tugas')" data-nav="tugas" class="nav-item px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-list-check"></i> Tugas
+      </button>
+      <button onclick="nav('tagihan')" data-nav="tagihan" class="nav-item px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2">
+        <i class="fa-solid fa-file-invoice-dollar"></i> Tagihan
       </button>
       <button onclick="checkPasswordAndNav()" data-nav="akun" class="nav-item px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 ml-auto">
         <i class="fa-solid fa-shield-halved"></i> Brankas Akun
@@ -102,11 +116,11 @@
 
           <div class="grid grid-cols-2 gap-3 my-4">
             <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3">
-              <p class="text-[10px] uppercase font-bold opacity-80"><i class="fa-solid fa-arrow-down-left mr-1"></i> Pemasukan</p>
+              <p class="text-[10px] uppercase font-bold opacity-80"><i class="fa-solid fa-arrow-down mr-1"></i> Pemasukan</p>
               <p id="dash-masuk-preview" class="text-sm font-extrabold mt-0.5">Rp 0</p>
             </div>
             <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3">
-              <p class="text-[10px] uppercase font-bold opacity-80"><i class="fa-solid fa-arrow-up-right mr-1"></i> Pengeluaran</p>
+              <p class="text-[10px] uppercase font-bold opacity-80"><i class="fa-solid fa-arrow-up mr-1"></i> Pengeluaran</p>
               <p id="dash-keluar-preview" class="text-sm font-extrabold mt-0.5">Rp 0</p>
             </div>
           </div>
@@ -141,7 +155,7 @@
             </div>
           </div>
 
-          <div onclick="nav('akademik')" class="glass-card kpi-interactive p-5 rounded-3xl flex flex-col justify-between cursor-pointer border-t-4 border-t-emerald-400">
+          <div onclick="nav('tugas')" class="glass-card kpi-interactive p-5 rounded-3xl flex flex-col justify-between cursor-pointer border-t-4 border-t-emerald-400">
             <div class="flex justify-between items-start">
               <span class="w-10 h-10 rounded-2xl badge-mint flex items-center justify-center text-base">
                 <i class="fa-solid fa-book-open"></i>
@@ -157,7 +171,7 @@
             </div>
           </div>
 
-          <div onclick="nav('akademik')" class="glass-card kpi-interactive p-5 rounded-3xl flex flex-col justify-between cursor-pointer border-t-4 border-t-violet-400">
+          <div onclick="nav('tagihan')" class="glass-card kpi-interactive p-5 rounded-3xl flex flex-col justify-between cursor-pointer border-t-4 border-t-violet-400">
             <div class="flex justify-between items-start">
               <span class="w-10 h-10 rounded-2xl badge-lavender flex items-center justify-center text-base">
                 <i class="fa-solid fa-file-invoice-dollar"></i>
@@ -348,46 +362,49 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION: AKADEMIK & TAGIHAN ==================== -->
-    <section id="sec-akademik" class="content-section hidden space-y-6 animate-fade">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Tugas Uniska -->
-        <div class="glass-card p-6 rounded-3xl">
-          <div class="flex items-center justify-between gap-2 mb-5">
-            <div>
-              <h3 class="font-extrabold text-lg">Tugas Kuliah Uniska</h3>
-              <p class="text-xs text-muted">Deadline tugas mata kuliah aktif</p>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="openModalDirect('modal-tugas')" class="btn-clean btn-primary !w-auto text-xs py-2 px-3.5">
-                <i class="fa-solid fa-plus"></i> Tugas
-              </button>
-              <button onclick="clearAllTugas()" class="btn-pill text-xs font-bold px-3 py-2 rounded-xl text-rose-500">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-            </div>
+    <!-- ==================== SECTION: TUGAS ==================== -->
+    <section id="sec-tugas" class="content-section hidden space-y-6 animate-fade">
+      <div class="glass-card p-6 rounded-3xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="font-extrabold text-lg flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-emerald-500"></i> Tugas Kuliah Uniska
+            </h3>
+            <p class="text-xs text-muted">Deadline tugas mata kuliah aktif</p>
           </div>
-          <div id="list-tugas" class="space-y-4"></div>
+          <div class="flex gap-2">
+            <button onclick="openModalDirect('modal-tugas')" class="btn-clean btn-primary !w-auto text-xs py-2 px-4">
+              <i class="fa-solid fa-plus"></i> Tambah Tugas
+            </button>
+            <button onclick="clearAllTugas()" class="btn-pill text-xs font-bold px-3 py-2 rounded-xl text-rose-500" title="Hapus semua tugas">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
         </div>
+        <div id="list-tugas" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
 
-        <!-- Tagihan Pribadi -->
-        <div class="glass-card p-6 rounded-3xl">
-          <div class="flex items-center justify-between gap-2 mb-5">
-            <div>
-              <h3 class="font-extrabold text-lg">Tagihan &amp; Cicilan</h3>
-              <p class="text-xs text-muted">Kewajiban pembayaran &amp; jatuh tempo</p>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="openModalDirect('modal-tagihan')" class="btn-clean btn-primary !w-auto text-xs py-2 px-3.5">
-                <i class="fa-solid fa-plus"></i> Tagihan
-              </button>
-              <button onclick="clearAllCicilan()" class="btn-pill text-xs font-bold px-3 py-2 rounded-xl text-rose-500">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-            </div>
+    <!-- ==================== SECTION: TAGIHAN ==================== -->
+    <section id="sec-tagihan" class="content-section hidden space-y-6 animate-fade">
+      <div class="glass-card p-6 rounded-3xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="font-extrabold text-lg flex items-center gap-2">
+              <i class="fa-solid fa-file-invoice-dollar text-violet-500"></i> Tagihan &amp; Cicilan
+            </h3>
+            <p class="text-xs text-muted">Kewajiban pembayaran &amp; jatuh tempo</p>
           </div>
-          <div id="list-cicilan" class="space-y-4"></div>
+          <div class="flex gap-2">
+            <button onclick="openModalDirect('modal-tagihan')" class="btn-clean btn-primary !w-auto text-xs py-2 px-4">
+              <i class="fa-solid fa-plus"></i> Tambah Tagihan
+            </button>
+            <button onclick="clearAllCicilan()" class="btn-pill text-xs font-bold px-3 py-2 rounded-xl text-rose-500" title="Hapus semua tagihan">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
         </div>
+        <div id="list-cicilan" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
 
@@ -423,7 +440,7 @@
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-header border-t border-theme px-2 py-2 flex justify-around items-center">
     <button onclick="nav('dashboard')" data-nav="dashboard" class="nav-btn active-nav flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
-      <i class="fa-solid fa-grid-2 text-sm"></i> Home
+      <i class="fa-solid fa-table-cells-large text-sm"></i> Home
     </button>
     <button onclick="nav('keuangan')" data-nav="keuangan" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
       <i class="fa-solid fa-wallet text-sm"></i> Kas
@@ -431,8 +448,11 @@
     <button onclick="nav('joki')" data-nav="joki" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
       <i class="fa-solid fa-laptop-code text-sm"></i> Proyek
     </button>
-    <button onclick="nav('akademik')" data-nav="akademik" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
-      <i class="fa-solid fa-graduation-cap text-sm"></i> Tugas
+    <button onclick="nav('tugas')" data-nav="tugas" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
+      <i class="fa-solid fa-list-check text-sm"></i> Tugas
+    </button>
+    <button onclick="nav('tagihan')" data-nav="tagihan" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
+      <i class="fa-solid fa-file-invoice-dollar text-sm"></i> Tagihan
     </button>
     <button onclick="checkPasswordAndNav()" data-nav="akun" class="nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[10px] font-bold">
       <i class="fa-solid fa-shield-halved text-sm"></i> Akun
@@ -549,6 +569,6 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
